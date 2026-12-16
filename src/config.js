@@ -2,11 +2,11 @@
 // Put the APK at public/downloads/finlyt-latest.apk (or point apkUrl at a GitHub release / Drive link).
 export const APP = {
   name: 'Finlyt',
-  version: '0.1.8',
+  version: '0.1.9',
   apkUrl: '/downloads/finlyt-latest.apk',
-  apkSize: '57 MB',
+  apkSize: '61 MB',
   minAndroid: 'Android 7.0+',
-  updated: 'Nov 2026',
+  updated: 'Dec 2026',
 }
 
 export const formatINR = (n) => `₹${Number(n).toLocaleString('en-IN')}`
