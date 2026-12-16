@@ -3,9 +3,11 @@
 // before the first paint, so keep the storage key and ids in sync with it.
 export const THEMES = [
   { id: 'light', label: 'Light', paper: '#fafaf9' },
-  { id: 'navy', label: 'Navy', paper: '#0b1033' },
   { id: 'black', label: 'Black', paper: '#000000' },
 ]
+
+// There used to be a navy background too. Someone who picked it wanted a dark page: black now.
+const RETIRED = { navy: 'black' }
 
 const KEY = 'finlyt-theme'
 const dark = () => window.matchMedia('(prefers-color-scheme: dark)')
@@ -14,7 +16,8 @@ export const systemTheme = () => (dark().matches ? 'black' : 'light')
 
 export function savedTheme() {
   try {
-    const t = localStorage.getItem(KEY)
+    const saved = localStorage.getItem(KEY)
+    const t = RETIRED[saved] ?? saved
     return THEMES.some((x) => x.id === t) ? t : null
   } catch {
     return null

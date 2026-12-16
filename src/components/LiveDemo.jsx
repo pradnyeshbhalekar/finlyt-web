@@ -1,7 +1,7 @@
 // The app's Home screen, working: type what you spent the way you'd say it, check what Finlyt
 // made of it, and save. Today's total, the bar against today's limit, the month and Owed tiles
-// all follow. Same layout as the app, in the page's theme (light, navy or black, like the app's
-// Light, Ink and Dark). No bank SMS: everything is logged by typing or speaking.
+// all follow. Same layout as the app, in the page's theme (light or black, like the app's
+// Light and Dark). No bank SMS: everything is logged by typing or speaking.
 import { useEffect, useRef, useState } from 'react'
 import {
   LuArrowUp,

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* index.html sets data-theme (light, navy or black) on <html> before the first paint. */
-@custom-variant dark (&:where([data-theme=navy], [data-theme=navy] *, [data-theme=black], [data-theme=black] *));
+/* index.html sets data-theme (light or black) on <html> before the first paint. */
+@custom-variant dark (&:where([data-theme=black], [data-theme=black] *));
 
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
@@ -31,17 +31,16 @@
   color-scheme: light;
 }
 
-/* Dark backgrounds, picked in the header or taken from the system setting. Navy is the
-   logo's ink; black keeps the same text and logo colours on neutral greys. */
-:root[data-theme="navy"],
+/* The dark background, picked in the header or taken from the system setting: black, with
+   text on neutral greys and the on-dark logo. */
 :root[data-theme="black"] {
   color-scheme: dark;
-  --color-paper: #0b1033;
-  --color-paper-2: #151b45;
-  --color-ink: #f4f5fb;
-  --color-ink-2: #d5d9ee;
-  --color-muted: #8c93c8;
-  --color-line: #232a5c;
+  --color-paper: #000000;
+  --color-paper-2: #141414;
+  --color-ink: #f5f5f5;
+  --color-ink-2: #d4d4d4;
+  --color-muted: #a3a3a3;
+  --color-line: #262626;
   --color-brand: #6680ff; /* lighter, so brand text stays readable on dark */
   --color-brand-deep: #94a6ff;
   --color-warn: #fb923c;
@@ -50,14 +49,6 @@
   --color-logo-eyes: #3355ff;
   --color-logo-text: #ffffff;
   --color-logo-dot: #ffffff;
-}
-:root[data-theme="black"] {
-  --color-paper: #000000;
-  --color-paper-2: #141414;
-  --color-ink: #f5f5f5;
-  --color-ink-2: #d4d4d4;
-  --color-muted: #a3a3a3;
-  --color-line: #262626;
 }
 
 /* Phone screens keep the light palette in every theme: they show the app as it looks

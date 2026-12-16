@@ -5,7 +5,7 @@
 import { MdSignalCellularAlt, MdWifi, MdBattery5Bar } from 'react-icons/md'
 import { noCopy } from '../lib/noCopy'
 
-// With `followTheme`, the screen takes the page's theme (light, navy or black), the way the app's
+// With `followTheme`, the screen takes the page's theme (light or black), the way the app's
 // own themes look; otherwise it stays light.
 export default function PhoneFrame({ children, dark = false, followTheme = false, time = '6:00', screenClass = 'bg-white' }) {
   const fg = dark ? 'text-white' : 'text-ink'

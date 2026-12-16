@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { THEMES, applyTheme, onSystemThemeChange, saveTheme, systemTheme } from '../lib/theme'
 
-// Three swatches in the header: light, navy or black background. Real radio buttons,
+// Two swatches in the header: light or black background. Real radio buttons,
 // so arrow keys move between them.
 export default function ThemePicker() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || systemTheme())
