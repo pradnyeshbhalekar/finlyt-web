@@ -206,7 +206,7 @@ export const TERMS = {
       h: 'Payments',
       body: (
         <p>
-          Finlyt never moves money. Scan &amp; pay only reads a UPI QR and opens your payment app, such as GPay. The
+          Finlyt never moves money. Scan &amp; pay only opens your payment app, such as GPay. The
           payment happens in that app, under its terms and your bank’s, and you enter your UPI PIN there. Finlyt isn’t
           responsible for payments, refunds or failed transactions.
         </p>

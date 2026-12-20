@@ -55,7 +55,7 @@ const EXAMPLES = [
 
 // Home's "Add an expense" buttons. In the demo they say what they do in the app.
 const ADD = [
-  { Icon: LuScanQrCode, label: 'Scan & pay', hint: 'Pay a UPI QR', note: 'In the app, Scan & pay opens the camera: scan a shop’s QR and pay in GPay. Here, type what you spent below.' },
+  { Icon: LuScanQrCode, label: 'Scan & pay', hint: 'Opens GPay', note: 'In the app, Scan & pay opens GPay: scan the QR and pay there, then share the receipt to Finlyt. Here, type what you spent below.' },
   { Icon: LuReceipt, label: 'Scan a bill', hint: 'Read a receipt', note: 'In the app, Scan a bill reads a photo of your receipt. Here, type what you spent below.' },
   { Icon: LuEllipsis, label: 'More', hint: 'SMS or a form', note: 'In the app, More pastes a bank SMS or opens a form. Here, type what you spent below.' },
 ]
