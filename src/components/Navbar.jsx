@@ -8,6 +8,7 @@ const LINKS = [
   { href: '#how', label: 'How it works' },
   { href: '#widgets', label: 'Widgets' },
   { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' },
 ]
 
 export default function Navbar() {

@@ -9,4 +9,7 @@ export const APP = {
   updated: 'Dec 2026',
 }
 
+// Where people reach the developer: the Contact section and the footer.
+export const CONTACT_EMAIL = 'pradnyeshbh@gmail.com'
+
 export const formatINR = (n) => `₹${Number(n).toLocaleString('en-IN')}`

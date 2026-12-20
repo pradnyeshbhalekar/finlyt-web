@@ -7,6 +7,7 @@ import Widgets from './components/Widgets'
 import ClaudeImport from './components/ClaudeImport'
 import Download from './components/Download'
 import FAQ from './components/FAQ'
+import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Splash from './components/Splash'
 
@@ -25,6 +26,7 @@ export default function App() {
         <ClaudeImport />
         <Download />
         <FAQ />
+        <Contact />
       </main>
       <Footer />
     </div>
