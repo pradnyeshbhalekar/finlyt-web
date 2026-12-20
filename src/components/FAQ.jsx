@@ -24,7 +24,7 @@ const QA = [
   },
   {
     q: 'Is there an iPhone version?',
-    a: 'Not right now. Finlyt is built and tested for Android only.',
+    a: 'Yes, in Safari. Open finlyt.onrender.com/app on your iPhone, tap Share, then Add to Home Screen, and it opens like an app. It can’t send reminders, show widgets or pay a QR yet. For a UPI payment, add its screenshot instead.',
   },
 ]
 

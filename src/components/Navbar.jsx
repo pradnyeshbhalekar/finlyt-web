@@ -7,6 +7,7 @@ const LINKS = [
   { href: '#features', label: 'Features' },
   { href: '#how', label: 'How it works' },
   { href: '#widgets', label: 'Widgets' },
+  { href: '#iphone', label: 'iPhone' },
   { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
 ]

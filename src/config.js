@@ -7,7 +7,14 @@ export const APP = {
   apkSize: '71 MB',
   minAndroid: 'Android 7.0+',
   updated: 'Dec 2026',
+  // The iPhone version: the same app, run in Safari and added to the Home Screen (public/app,
+  // built by `npm run web:export` in the app's repo).
+  webAppUrl: '/app/',
 }
+
+// An iPhone or iPad (iPadOS reports itself as a Mac, but with touch).
+export const isIOS = () =>
+  /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
 
 // Where people reach the developer: the Contact section and the footer.
 export const CONTACT_EMAIL = 'pradnyeshbh@gmail.com'

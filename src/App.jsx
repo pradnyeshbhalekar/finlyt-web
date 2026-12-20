@@ -6,6 +6,7 @@ import HowItWorks from './components/HowItWorks'
 import Widgets from './components/Widgets'
 import ClaudeImport from './components/ClaudeImport'
 import Download from './components/Download'
+import IPhone from './components/IPhone'
 import FAQ from './components/FAQ'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -25,6 +26,7 @@ export default function App() {
         <Widgets />
         <ClaudeImport />
         <Download />
+        <IPhone />
         <FAQ />
         <Contact />
       </main>
