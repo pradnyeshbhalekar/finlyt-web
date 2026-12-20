@@ -1,7 +1,8 @@
-// The app's Home screen, working: type what you spent the way you'd say it, check what Finlyt
-// made of it, and save. Today's total, the bar against today's limit, the month and Owed tiles
-// all follow. Same layout as the app, in the page's theme (light or black, like the app's
-// Light and Dark). No bank SMS: everything is logged by typing or speaking.
+// The app's Home screen, working, laid out as the app has it since its 2026-12 makeover: what you
+// can still spend today in a big card, the three ways to add, today's entries, this month in one
+// line, and the box at the bottom. Type what you spent the way you'd say it, check what Finlyt
+// made of it, and save; the card, the list and the month follow. In the page's theme (light or
+// black, like the app's Light and Dark). The three add buttons only say what they do in the app.
 import { useEffect, useRef, useState } from 'react'
 import {
   LuArrowUp,
@@ -10,6 +11,7 @@ import {
   LuChevronRight,
   LuCircleAlert,
   LuClapperboard,
+  LuEllipsis,
   LuHeartPulse,
   LuHistory,
   LuHouse,
@@ -18,6 +20,7 @@ import {
   LuPencil,
   LuReceipt,
   LuRotateCcw,
+  LuScanQrCode,
   LuShoppingBag,
   LuShoppingBasket,
   LuTag,
@@ -50,6 +53,13 @@ const EXAMPLES = [
   'chai 40 cash',
 ]
 
+// Home's "Add an expense" buttons. In the demo they say what they do in the app.
+const ADD = [
+  { Icon: LuScanQrCode, label: 'Scan & pay', hint: 'Pay a UPI QR', note: 'In the app, Scan & pay opens the camera: scan a shop’s QR and pay in GPay. Here, type what you spent below.' },
+  { Icon: LuReceipt, label: 'Scan a bill', hint: 'Read a receipt', note: 'In the app, Scan a bill reads a photo of your receipt. Here, type what you spent below.' },
+  { Icon: LuEllipsis, label: 'More', hint: 'SMS or a form', note: 'In the app, More pastes a bank SMS or opens a form. Here, type what you spent below.' },
+]
+
 const ICONS = {
   Food: LuUtensils,
   Groceries: LuShoppingBasket,
@@ -79,34 +89,40 @@ function Entry({ e, onCard = false, showCategory = false }) {
   const share = e.total - e.owed
   const details = [showCategory ? e.category : e.time, paidWith(e), e.owed ? `${e.person} owes you` : null]
   return (
-    <li className="animate-in flex items-center gap-2.5 px-1 py-1.5">
+    <li className="animate-in flex items-center gap-2.5 py-1.5">
       <span
-        className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-[14px] text-muted ${onCard ? 'bg-paper' : 'bg-paper-2'}`}
+        className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] text-muted ${onCard ? 'bg-paper' : 'bg-paper-2'}`}
       >
         <Icon />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13px] font-medium">{e.description}</span>
-        <span className="block truncate text-[10.5px] text-muted">{details.filter(Boolean).join(' · ')}</span>
+        <span className="block truncate text-[12px] font-medium">{e.description}</span>
+        <span className="block truncate text-[10px] text-muted">{details.filter(Boolean).join(' · ')}</span>
       </span>
       <span className="shrink-0 text-right">
-        <span className="block text-[13px] font-semibold tabular-nums">{formatINR(share)}</span>
-        {e.owed > 0 && <span className="block text-[10px] tabular-nums text-muted">of {formatINR(e.total)}</span>}
+        <span className="block text-[12px] font-semibold tabular-nums">{formatINR(share)}</span>
+        {e.owed > 0 && <span className="block text-[9.5px] tabular-nums text-muted">of {formatINR(e.total)}</span>}
       </span>
     </li>
   )
 }
 
-function Tile({ label, value, note }) {
+function Label({ children, className = '' }) {
+  return <p className={`text-[8.5px] font-medium uppercase tracking-widest text-muted ${className}`}>{children}</p>
+}
+
+/** A line of the month card: a label on the left, the number (and a note) on the right, a chevron. */
+function Line({ label, value, note }) {
   return (
-    <div className="rounded-2xl bg-paper-2 px-3 py-2.5">
-      <p className="flex items-center justify-between text-[10px] text-muted">
-        {label} <LuChevronRight className="text-[11px] opacity-60" />
-      </p>
-      <p key={value} className="animate-in mt-0.5 text-[15px] font-semibold tabular-nums">
-        {value}
-      </p>
-      <p className="text-[10px] text-muted">{note}</p>
+    <div className="flex items-center gap-2 px-3 py-2.5">
+      <span className="flex-1 text-[11.5px]">{label}</span>
+      <span className="text-right">
+        <span key={value} className="animate-in block text-[11.5px] font-semibold tabular-nums">
+          {value}
+        </span>
+        {note && <span className="block text-[8.5px] text-muted">{note}</span>}
+      </span>
+      <LuChevronRight className="text-[11px] text-muted opacity-60" />
     </div>
   )
 }
@@ -200,8 +216,6 @@ export default function LiveDemo() {
     setExample(0)
   }
 
-  const showHint = !text && !busy && !pending && !saved && !notice
-
   return (
     <div id="demo">
       <PhoneFrame time="6:02" followTheme screenClass="bg-paper">
@@ -214,30 +228,31 @@ export default function LiveDemo() {
         </div>
 
         <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto px-4 pb-2">
-          {/* today against today's limit */}
-          <p className="mt-4 text-[11px] text-muted">Today</p>
-          <p key={today} className="animate-in mt-0.5 text-[30px] font-bold leading-none tracking-tight tabular-nums">
-            {formatINR(today)}
-          </p>
-          <div className="mt-2.5 h-1 overflow-hidden rounded-full bg-paper-2">
-            <div
-              className={`h-1 rounded-full transition-[width] duration-500 ${left < 0 ? 'bg-warn' : 'bg-brand'}`}
-              style={{ width: `${Math.min(today / LIMIT, 1) * 100}%` }}
-            />
-          </div>
-          <p className={`mt-1.5 text-[10.5px] ${left < 0 ? 'text-warn' : 'text-muted'}`}>
-            {left >= 0
-              ? `${formatINR(left)} left of today’s ${formatINR(LIMIT)}`
-              : `${formatINR(-left)} over today’s ${formatINR(LIMIT)}`}
-          </p>
-
-          <div className="mt-3 grid grid-cols-2 gap-2">
-            <Tile label={MONTH} value={formatINR(MONTH_BEFORE + today)} note={`of ${formatINR(BUDGET)}`} />
-            <Tile label="Owed" value={formatINR(owed)} note="to you" />
+          {/* the top card: what you can still spend today, as the app's TodayHero */}
+          <div className="mt-3 rounded-3xl bg-paper-2 p-3.5">
+            <p className="flex items-center justify-between text-[10px] text-muted">
+              {left >= 0 ? 'You can still spend today' : 'Over today’s limit by'}
+              <LuChevronRight className="text-[11px] opacity-60" />
+            </p>
+            <p
+              key={left}
+              className={`animate-in mt-0.5 text-[33px] font-bold leading-tight tracking-tight tabular-nums ${left < 0 ? 'text-danger' : ''}`}
+            >
+              {formatINR(Math.abs(left))}
+            </p>
+            <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-line">
+              <div
+                className={`h-1.5 rounded-full transition-[width] duration-500 ${left < 0 ? 'bg-danger' : 'bg-brand'}`}
+                style={{ width: `${Math.max(Math.min(today / LIMIT, 1) * 100, today > 0 ? 2 : 0)}%` }}
+              />
+            </div>
+            <p className="mt-1.5 text-[10px] text-muted">
+              Spent {formatINR(today)} of {formatINR(LIMIT)}
+            </p>
           </div>
 
           {busy && (
-            <div className="animate-in mt-4 flex items-center gap-2.5 rounded-2xl bg-paper-2 p-3">
+            <div className="animate-in mt-3 flex items-center gap-2.5 rounded-2xl bg-paper-2 p-3">
               <Mark className="h-6 animate-pulse" />
               <span className="text-[12px] text-muted">Reading that…</span>
             </div>
@@ -245,7 +260,7 @@ export default function LiveDemo() {
 
           {/* what Finlyt understood, for a quick check */}
           {pending && (
-            <div className="animate-in mt-4 rounded-3xl bg-paper-2 p-3">
+            <div className="animate-in mt-3 rounded-3xl bg-paper-2 p-3">
               <div className="flex items-center justify-between pl-1">
                 <p className="text-[13px] font-semibold">
                   {pending.entries.length === 1 ? 'Look right?' : `${pending.entries.length} entries. Look right?`}
@@ -259,7 +274,7 @@ export default function LiveDemo() {
                   <LuX />
                 </button>
               </div>
-              <ul className="mt-1">
+              <ul className="mt-1 px-1">
                 {pending.entries.map((e, i) => (
                   <Entry key={i} e={e} onCard showCategory />
                 ))}
@@ -283,17 +298,56 @@ export default function LiveDemo() {
             </div>
           )}
 
-          <p className="mt-5 px-1 text-[10px] font-medium uppercase tracking-widest text-muted">Logged today</p>
+          {/* the ways to add besides typing */}
+          <Label className="mb-2 mt-5">Add an expense</Label>
+          <div className="grid grid-cols-3 gap-2">
+            {ADD.map(({ Icon, label, hint, note }) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => {
+                  setNotice(note)
+                  focus()
+                }}
+                className="flex flex-col items-center rounded-3xl bg-paper-2 px-1 pb-2.5 pt-3 transition-opacity hover:opacity-80"
+              >
+                <span className="grid h-[34px] w-[34px] place-items-center rounded-full bg-brand/12 text-[16px] text-brand">
+                  <Icon />
+                </span>
+                <span className="mt-1.5 text-[10px] font-semibold">{label}</span>
+                <span className="mt-px w-full truncate text-[8.5px] text-muted">{hint}</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="mt-5 flex items-center justify-between">
+            <Label>Today</Label>
+            <span className="flex items-center gap-0.5 text-[10px] font-medium text-brand">
+              See all <LuChevronRight className="text-[11px]" />
+            </span>
+          </div>
           <ul className="mt-1">
             {logged.map((e) => (
               <Entry key={e.id} e={e} />
             ))}
           </ul>
+
+          <Label className="mb-2 mt-5">This month</Label>
+          <div className="overflow-hidden rounded-3xl bg-paper-2">
+            <Line label={`Spent in ${MONTH}`} value={formatINR(MONTH_BEFORE + today)} note={`of ${formatINR(BUDGET)}`} />
+            {owed > 0 && (
+              <>
+                <div className="mx-3 h-px bg-line" />
+                <Line label="Friends owe you" value={formatINR(owed)} />
+              </>
+            )}
+          </div>
+
           {changed && (
             <button
               type="button"
               onClick={reset}
-              className="mt-2 inline-flex items-center gap-1.5 px-1 text-[11px] font-medium text-muted transition-colors hover:text-ink"
+              className="mt-3 inline-flex items-center gap-1.5 px-1 text-[11px] font-medium text-muted transition-colors hover:text-ink"
             >
               <LuRotateCcw /> Start over
             </button>
@@ -321,16 +375,7 @@ export default function LiveDemo() {
               {notice}
             </p>
           )}
-          {showHint && (
-            <button
-              type="button"
-              onClick={fillExample}
-              className="mb-1.5 max-w-full truncate rounded-full border border-line px-3 py-1.5 text-left text-[11px] text-muted transition-colors hover:border-brand hover:text-brand"
-            >
-              Try: “{EXAMPLES[example % EXAMPLES.length]}”
-            </button>
-          )}
-          <form onSubmit={submit} className="flex items-center gap-1 rounded-[22px] bg-paper-2 p-1 pl-3.5">
+          <form onSubmit={submit} className="flex items-center gap-1 rounded-[22px] bg-paper-2 p-1 pl-3">
             <input
               ref={inputRef}
               value={text}
@@ -339,12 +384,12 @@ export default function LiveDemo() {
                 setNotice(null)
               }}
               disabled={busy}
-              placeholder="What did you spend on?"
-              aria-label="What did you spend on?"
+              placeholder="Type it, like “chai 40”"
+              aria-label="Type what you spent"
               enterKeyHint="send"
               autoComplete="off"
               maxLength={120}
-              className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-[13px] placeholder:text-muted disabled:opacity-60 sm:text-[13px]"
+              className="min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-[11.5px] placeholder:text-muted disabled:opacity-60 sm:text-[13px]"
             />
             <button
               type="button"
@@ -384,7 +429,8 @@ export default function LiveDemo() {
       </PhoneFrame>
 
       <p className="mt-5 text-center text-sm text-muted">
-        <span className="font-medium text-ink">Try it.</span> Type what you spent, the way you’d say it.
+        <span className="font-medium text-ink">Try it.</span> Type what you spent, the way you’d say it, or tap the mic for an
+        example.
       </p>
     </div>
   )

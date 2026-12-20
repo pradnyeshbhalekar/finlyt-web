@@ -17,6 +17,7 @@
   --color-brand: #3355ff;
   --color-brand-deep: #2340d9;
   --color-warn: #c2410c; /* over budget */
+  --color-danger: #dc2626; /* over today's limit, as the app's red */
 
   /* The logo (coin agent + wordmark) on light. Dark mode swaps in the on-dark version. */
   --color-logo-face: #3355ff;
@@ -44,6 +45,7 @@
   --color-brand: #6680ff; /* lighter, so brand text stays readable on dark */
   --color-brand-deep: #94a6ff;
   --color-warn: #fb923c;
+  --color-danger: #f87171;
   --color-logo-face: #ffffff;
   --color-logo-edge: #aebbff;
   --color-logo-eyes: #3355ff;
@@ -65,6 +67,7 @@
   --color-brand: #3355ff;
   --color-brand-deep: #2340d9;
   --color-warn: #c2410c;
+  --color-danger: #dc2626;
   --color-logo-face: #3355ff;
   --color-logo-edge: #2440e6;
   --color-logo-eyes: #ffffff;
