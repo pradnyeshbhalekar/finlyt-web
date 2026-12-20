@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAFAF9" />
+    <script>
+      // Background theme before the first paint: the visitor's pick (light or black), else the
+      // system setting (black in dark mode, like the app). A pick of the old navy background
+      // becomes black. Keep in sync with src/lib/theme.js.
+      ;(function () {
+        var t
+        try {
+          t = localStorage.getItem('finlyt-theme')
+        } catch (e) {}
+        if (t === 'navy') t = 'black'
+        if (t !== 'light' && t !== 'black') {
+          t = matchMedia('(prefers-color-scheme: dark)').matches ? 'black' : 'light'
+        }
+        document.documentElement.dataset.theme = t
+        var paper = { light: '#FAFAF9', black: '#000000' }[t]
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', paper)
+      })()
+    </script>
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G6N5TDL987"></script>
+    <script>
+      window.dataLayer = window.dataLayer || []
+      function gtag() {
+        dataLayer.push(arguments)
+      }
+      gtag('js', new Date())
+      gtag('config', 'G-G6N5TDL987')
+    </script>
+    <meta
+      name="description"
+      content="The terms for using the Finlyt app and website."
+    />
+    <title>Terms of Use · Finlyt</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-page="terms">
+    <div id="root"></div>
+    <script type="module" src="/src/legal-main.jsx"></script>
+  </body>
+</html>
