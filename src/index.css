@@ -89,9 +89,15 @@ body {
   font-feature-settings: "ss01", "cv11";
 }
 
+/* Selected text: dark grey with white text (the user, 2026-12-20: not the blue). A shade lighter
+   on the black background, so the selection still stands out there. */
 ::selection {
-  background: var(--color-brand);
+  background: #333333;
   color: #fff;
+}
+
+:root[data-theme="black"] ::selection {
+  background: #404040;
 }
 
 /* Subtle scroll reveal */
