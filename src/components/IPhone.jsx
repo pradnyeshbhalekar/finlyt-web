@@ -13,7 +13,7 @@ const STEPS = [
 
 const DIFFERENT = [
   'No reminders or widgets yet: open it when you spend.',
-  'Paid by UPI? Take a screenshot of the payment and add it in Finlyt. Scan & pay is Android only.',
+  'Paid by UPI? Take a screenshot of the payment and add it in Finlyt.',
   'Bills, voice notes, Ask, Plan and History work as on Android, with the same account.',
 ]
 

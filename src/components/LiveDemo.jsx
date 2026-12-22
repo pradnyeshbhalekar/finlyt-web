@@ -11,16 +11,15 @@ import {
   LuChevronRight,
   LuCircleAlert,
   LuClapperboard,
-  LuEllipsis,
   LuHeartPulse,
   LuHistory,
   LuHouse,
   LuMessageCircleMore,
   LuMic,
   LuPencil,
+  LuPlus,
   LuReceipt,
   LuRotateCcw,
-  LuScanQrCode,
   LuShoppingBag,
   LuShoppingBasket,
   LuTag,
@@ -53,12 +52,9 @@ const EXAMPLES = [
   'chai 40 cash',
 ]
 
-// Home's "Add an expense" buttons. In the demo they say what they do in the app.
-const ADD = [
-  { Icon: LuScanQrCode, label: 'Scan & pay', hint: 'Opens GPay', note: 'In the app, Scan & pay opens GPay: scan the QR and pay there, then share the receipt to Finlyt. Here, type what you spent below.' },
-  { Icon: LuReceipt, label: 'Scan a bill', hint: 'Read a receipt', note: 'In the app, Scan a bill reads a photo of your receipt. Here, type what you spent below.' },
-  { Icon: LuEllipsis, label: 'More', hint: 'SMS or a form', note: 'In the app, More pastes a bank SMS or opens a form. Here, type what you spent below.' },
-]
+// Home's "More ways to add" link. In the demo it says what it does in the app.
+const MORE_NOTE =
+  'In the app, More ways to add scans a bill, reads a UPI receipt shared from GPay, pastes a bank SMS or opens a form. Here, type what you spent below.'
 
 const ICONS = {
   Food: LuUtensils,
@@ -299,26 +295,23 @@ export default function LiveDemo() {
           )}
 
           {/* the ways to add besides typing */}
-          <Label className="mb-2 mt-5">Add an expense</Label>
-          <div className="grid grid-cols-3 gap-2">
-            {ADD.map(({ Icon, label, hint, note }) => (
-              <button
-                key={label}
-                type="button"
-                onClick={() => {
-                  setNotice(note)
-                  focus()
-                }}
-                className="flex flex-col items-center rounded-3xl bg-paper-2 px-1 pb-2.5 pt-3 transition-opacity hover:opacity-80"
-              >
-                <span className="grid h-[34px] w-[34px] place-items-center rounded-full bg-brand/12 text-[16px] text-brand">
-                  <Icon />
-                </span>
-                <span className="mt-1.5 text-[10px] font-semibold">{label}</span>
-                <span className="mt-px w-full truncate text-[8.5px] text-muted">{hint}</span>
-              </button>
-            ))}
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setNotice(MORE_NOTE)
+              focus()
+            }}
+            className="mt-4 flex w-full items-center gap-2.5 py-1 text-left transition-opacity hover:opacity-80"
+          >
+            <span className="grid h-[30px] w-[30px] shrink-0 place-items-center rounded-full bg-brand/12 text-[15px] text-brand">
+              <LuPlus />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-[12px] font-semibold text-brand">More ways to add</span>
+              <span className="block truncate text-[9px] text-muted">A bill, a UPI receipt, a bank SMS or a form</span>
+            </span>
+            <LuChevronRight className="text-[11px] text-muted opacity-60" />
+          </button>
 
           <div className="mt-5 flex items-center justify-between">
             <Label>Today</Label>
