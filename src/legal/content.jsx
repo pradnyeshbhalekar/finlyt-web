@@ -3,7 +3,7 @@
 // service or keeping it for a different time, change the policy and its date.
 import { CONTACT_EMAIL } from '../config'
 
-export const UPDATED = '20 December 2026'
+export const UPDATED = '27 December 2026'
 
 const Mail = () => (
   <a href={`mailto:${CONTACT_EMAIL}?subject=Finlyt`} className="text-brand underline-offset-4 hover:underline">
@@ -43,6 +43,10 @@ export const PRIVACY = {
             text of bank SMS you paste is kept with the entries made from it.
           </li>
           <li>
+            <b>From bank emails, only if you connect Gmail:</b> the amount, the name of who you paid or who paid you, the
+            date and time, the UPI reference number and the last 4 digits of the account. See “Bank emails” below.
+          </li>
+          <li>
             <b>Sign-in sessions:</b> for each phone you sign in on, the type of device and when the session was last used.
           </li>
         </ul>
@@ -67,6 +71,37 @@ export const PRIVACY = {
             Reminder times and the theme stay on your phone.
           </li>
         </ul>
+      ),
+    },
+    {
+      h: 'Bank emails (Gmail)',
+      body: (
+        <>
+          <p>
+            <b>Finlyt only reads your bank’s UPI transaction emails. Nothing else in your inbox is opened.</b> This is
+            optional and off until you connect Gmail in the Android app’s settings. It works with Kotak for now.
+          </p>
+          <ul>
+            <li>
+              Google’s permission lets an app read all your email, because Google has none for a single sender. Finlyt uses
+              it only to search for UPI payment emails from bankalerts@kotak.bank.in and no-reply@kotak.com, and to read
+              those.
+            </li>
+            <li>
+              The emails are read on your phone. The emails themselves, your balance and your Gmail access are never sent to
+              Finlyt’s server. Only the payment details listed above are.
+            </li>
+            <li>Finlyt can’t send, change or delete your email.</li>
+            <li>
+              No AI reads these emails. A payment you save from one becomes an ordinary entry, so it’s covered by “AI that
+              reads your entries” below when you ask Finlyt about your money.
+            </li>
+            <li>
+              Turn it off at any time in Settings → Bank emails, or in your Google Account’s third-party connections. Payments
+              already added stay until you delete them.
+            </li>
+          </ul>
+        </>
       ),
     },
     {
