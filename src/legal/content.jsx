@@ -3,7 +3,7 @@
 // service or keeping it for a different time, change the policy and its date.
 import { CONTACT_EMAIL } from '../config'
 
-export const UPDATED = '27 December 2026'
+export const UPDATED = '2 January 2027'
 
 const Mail = () => (
   <a href={`mailto:${CONTACT_EMAIL}?subject=Finlyt`} className="text-brand underline-offset-4 hover:underline">
@@ -44,7 +44,7 @@ export const PRIVACY = {
           </li>
           <li>
             <b>From bank emails, only if you connect Gmail:</b> the amount, the name of who you paid or who paid you, the
-            date and time, the UPI reference number and the last 4 digits of the account. See “Bank emails” below.
+            date and time, the payment’s reference number and the last 4 digits of the account. See “Bank emails” below.
           </li>
           <li>
             <b>Sign-in sessions:</b> for each phone you sign in on, the type of device and when the session was last used.
@@ -78,13 +78,13 @@ export const PRIVACY = {
       body: (
         <>
           <p>
-            <b>Finlyt only reads your bank’s UPI transaction emails. Nothing else in your inbox is opened.</b> This is
+            <b>Finlyt only reads your bank’s UPI and debit card payment emails. Nothing else in your inbox is opened.</b> This is
             optional and off until you connect Gmail in the Android app’s settings. It works with Kotak for now.
           </p>
           <ul>
             <li>
               Google’s permission lets an app read all your email, because Google has none for a single sender. Finlyt uses
-              it only to search for UPI payment emails from bankalerts@kotak.bank.in and no-reply@kotak.com, and to read
+              it only to search for UPI and debit card payment emails from bankalerts@kotak.bank.in and no-reply@kotak.com, and to read
               those.
             </li>
             <li>
